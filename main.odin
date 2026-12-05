@@ -6,8 +6,8 @@ BOARD_WIDTH :: 17
 BOARD_HEIGHT :: 15
 CELL_WIDTH :: 50
 CELL_HEIGHT :: 50
-CELL_COLOR_LIGHT :: rl.Color{119, 201, 64, 255}
-CELL_COLOR_DARK :: rl.Color{95, 167, 47, 255}
+CELL_COLOR_LIGHT :: rl.Color{0xAA, 0xD7, 0x51, 0xFF}
+CELL_COLOR_DARK :: rl.Color{0xA2, 0xD1, 0x49, 0xFF}
 SCREEN_WIDTH :: BOARD_WIDTH * CELL_WIDTH
 SCREEN_HEIGHT :: BOARD_HEIGHT * CELL_HEIGHT
 
@@ -31,10 +31,13 @@ main :: proc() {
 	rl.InitWindow(SCREEN_WIDTH, SCREEN_HEIGHT, "Snake!")
 	defer rl.CloseWindow()
 
+	snake := snake_new()
+
 	for !rl.WindowShouldClose() {
 		rl.BeginDrawing()
 		defer rl.EndDrawing()
 		rl.ClearBackground(rl.BLACK)
 		draw_background()
+		snake_draw(snake)
 	}
 }
