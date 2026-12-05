@@ -23,6 +23,15 @@ game_init :: proc() -> GameState {
 	return GameState{snake = snake_new(), update_timer = 0}
 }
 
+// It may seem contrived to handle input and update the game in separate functions, but there is
+// actually a good reason to do this in this case. We want to be sensitive to input at all times,
+// even between updates. If we do not do this, then the player would have to press keys at the exact
+// frame the game updates in order for them to be processed. So instead, we handle keystrokes every
+// frame, while only advancing the simulation on select frames.
+game_handle_input :: proc(state: ^GameState) {
+	snake_handle_input(&state.snake)
+}
+
 game_update :: proc(state: ^GameState) {
 	snake_update(&state.snake)
 }
@@ -55,6 +64,8 @@ main :: proc() {
 	state := game_init()
 
 	for !rl.WindowShouldClose() {
+		game_handle_input(&state)
+
 		if state.update_timer < MILLISECONDS_PER_UPDATE {
 			state.update_timer += rl.GetFrameTime() * 1000
 		} else {
