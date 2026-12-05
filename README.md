@@ -1,31 +1,15 @@
 # Snake
 
-## Overview
-
-As a fun challenge for myself as well as a pass-time, I decided to write up this
-simple implementation of google snake. It's pretty quaint, if I do say so
-myself. This is detailed in legal-ish terms in the license, but you can do
-whatever you want with this code. Change it, use it, sell it, whatever. Just
-make it clear that it came from here. Enjoy!
+In an effort to polish up my Github portfolio, I have taken this old Rust implementation of snake and rewritten it in Odin, a language that I have been wanting to learn. The inspiration behind this snake clone is that I wanted to replicate the look and feel of Google snake. Obviously this version is a bit more blockly, but that's for simplicity's sake. Overall, I hope that this project can serve as a small example of my capabilities as a developer, as far as general code organization is concerned, at least.
 
 ![snake](img/snake.png)
 
 ## Usage
 
-Compiling and running the game is super easy. Just make sure that cargo is
-installed and on path, then run the following command:
+This project is written in Odin. The only dependencies are the Odin compiler and standard library. If you are on Linux or MacOS, once you have acquired the Odin toolchain, you can run
 
 ```bash
-cargo run
+odin run .
 ```
 
-After that you should be good to go. It should be noted, however, that as of the
-last push to the master branch, the only platform on which I have tested this
-game is Windows 10, so I'm not sure if it works on Linux or MacOS but Raylib is
-cross-platform so it should be ok.
-
-## Contributing
-
-Please, please, please feel free to contribute to this. I know it's not some big
-project or anything, but since I'm a student, I'm always looking for feedback on
-my work. If you have any suggestions, don't hesitate to create a pull request.
+to execute the code. I have no idea how Odin works on Windows.
