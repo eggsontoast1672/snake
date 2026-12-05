@@ -1,5 +1,7 @@
 package main
 
+import "core:fmt"
+
 import rl "vendor:raylib"
 
 BOARD_WIDTH :: 17
@@ -10,6 +12,27 @@ CELL_COLOR_LIGHT :: rl.Color{0xAA, 0xD7, 0x51, 0xFF}
 CELL_COLOR_DARK :: rl.Color{0xA2, 0xD1, 0x49, 0xFF}
 SCREEN_WIDTH :: BOARD_WIDTH * CELL_WIDTH
 SCREEN_HEIGHT :: BOARD_HEIGHT * CELL_HEIGHT
+
+UPDATES_PER_SECOND :: 10
+MILLISECONDS_PER_UPDATE :: 1000 / UPDATES_PER_SECOND
+
+GameState :: struct {
+	snake:        Snake,
+	update_timer: f32,
+}
+
+game_init :: proc() -> GameState {
+	return GameState{snake = snake_new(), update_timer = 0}
+}
+
+game_update :: proc(state: ^GameState) {
+	fmt.println("update")
+}
+
+game_draw :: proc(state: GameState) {
+	draw_background()
+	snake_draw(state.snake)
+}
 
 draw_background :: proc() {
 	for y in 0 ..< BOARD_HEIGHT {
@@ -31,13 +54,19 @@ main :: proc() {
 	rl.InitWindow(SCREEN_WIDTH, SCREEN_HEIGHT, "Snake!")
 	defer rl.CloseWindow()
 
-	snake := snake_new()
+	state := game_init()
 
 	for !rl.WindowShouldClose() {
+		if state.update_timer < MILLISECONDS_PER_UPDATE {
+			state.update_timer += rl.GetFrameTime() * 1000
+		} else {
+			game_update(&state)
+			state.update_timer = 0
+		}
+
 		rl.BeginDrawing()
 		defer rl.EndDrawing()
 		rl.ClearBackground(rl.BLACK)
-		draw_background()
-		snake_draw(snake)
+		game_draw(state)
 	}
 }
