@@ -21,11 +21,15 @@ snake_new :: proc() -> Snake {
 	return Snake{position = SNAKE_STARTING_POSITION, direction = .Right}
 }
 
-snake_handle_input :: proc(snake: ^Snake) {
-	if rl.IsKeyPressed(.UP) do snake.direction = .Up
-	if rl.IsKeyPressed(.DOWN) do snake.direction = .Down
-	if rl.IsKeyPressed(.LEFT) do snake.direction = .Left
-	if rl.IsKeyPressed(.RIGHT) do snake.direction = .Right
+snake_handle_input :: proc(snake: ^Snake) -> bool {
+	did_direction_change := false
+
+	if rl.IsKeyPressed(.UP) {snake.direction = .Up; did_direction_change = true}
+	if rl.IsKeyPressed(.DOWN) {snake.direction = .Down; did_direction_change = true}
+	if rl.IsKeyPressed(.LEFT) {snake.direction = .Left; did_direction_change = true}
+	if rl.IsKeyPressed(.RIGHT) {snake.direction = .Right; did_direction_change = true}
+
+	return did_direction_change
 }
 
 snake_update :: proc(snake: ^Snake) {

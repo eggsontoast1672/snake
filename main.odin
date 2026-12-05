@@ -29,7 +29,10 @@ game_init :: proc() -> GameState {
 // frame the game updates in order for them to be processed. So instead, we handle keystrokes every
 // frame, while only advancing the simulation on select frames.
 game_handle_input :: proc(state: ^GameState) {
-	snake_handle_input(&state.snake)
+	did_direction_change := snake_handle_input(&state.snake)
+	if did_direction_change {
+		state.update_timer = MILLISECONDS_PER_UPDATE
+	}
 }
 
 game_update :: proc(state: ^GameState) {
