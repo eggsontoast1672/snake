@@ -13,6 +13,10 @@ snake_new :: proc() -> Snake {
 	return Snake{position = SNAKE_STARTING_POSITION}
 }
 
+snake_update :: proc(snake: ^Snake) {
+	snake.position.x += 1
+}
+
 snake_draw :: proc(snake: Snake) {
 	rl.DrawRectangle(
 		i32(snake.position.x * CELL_WIDTH),

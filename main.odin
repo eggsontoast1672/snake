@@ -1,7 +1,5 @@
 package main
 
-import "core:fmt"
-
 import rl "vendor:raylib"
 
 BOARD_WIDTH :: 17
@@ -26,7 +24,7 @@ game_init :: proc() -> GameState {
 }
 
 game_update :: proc(state: ^GameState) {
-	fmt.println("update")
+	snake_update(&state.snake)
 }
 
 game_draw :: proc(state: GameState) {
